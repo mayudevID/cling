@@ -1,7 +1,7 @@
 {
   "file_generated_by": "FlutterFire CLI",
   "purpose": "FirebaseAppID & ProjectID for this Firebase app in this directory",
-  "GOOGLE_APP_ID": "1:726454501636:ios:d5fc811c4276a4bf6d1051",
-  "FIREBASE_PROJECT_ID": "cling-c49aa",
-  "GCM_SENDER_ID": "726454501636"
+  "GOOGLE_APP_ID": "1:222604788674:ios:bc70ad3028cfa0c7d9cc5b",
+  "FIREBASE_PROJECT_ID": "cling--money-manager-app",
+  "GCM_SENDER_ID": "222604788674"
 }

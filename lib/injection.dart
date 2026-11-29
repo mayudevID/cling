@@ -4,23 +4,34 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'core/config/app_config.dart';
 import 'features/model/user_model.dart';
 
 import 'features/repository/auth_repository.dart';
 import 'features/repository/database_repository.dart';
 import 'features/repository/settings_repository.dart';
-import 'firebase_options.dart';
 
 final getIt = GetIt.instance;
 
-Future<void> initSl() async {
-  final app = await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
+Future<void> initSl(AppConfig config) async {
+  final options = config.firebaseOptionsFor(defaultTargetPlatform);
+  final defaultApps = Firebase.apps.where(
+    (firebaseApp) => firebaseApp.name == defaultFirebaseAppName,
   );
+  final app = defaultApps.isEmpty
+      ? await Firebase.initializeApp(options: options)
+      : defaultApps.single;
+  if (app.options.appId != options.appId) {
+    throw StateError(
+      'The default Firebase app ${app.options.appId} is already initialized; '
+      '${options.appId} is required for ${config.environmentName}.',
+    );
+  }
 
   final firebaseAuth = FirebaseAuth.instanceFor(app: app);
   getIt.registerLazySingleton<FirebaseAuth>(() => firebaseAuth);
@@ -28,10 +39,10 @@ Future<void> initSl() async {
   final firebaseCrashlytics = FirebaseCrashlytics.instance;
   getIt.registerLazySingleton<FirebaseCrashlytics>(() => firebaseCrashlytics);
 
-  final firestore = FirebaseFirestore.instance;
+  final firestore = FirebaseFirestore.instanceFor(app: app);
   getIt.registerLazySingleton<FirebaseFirestore>(() => firestore);
 
-  final firebaseStorage = FirebaseStorage.instance;
+  final firebaseStorage = FirebaseStorage.instanceFor(app: app);
   getIt.registerLazySingleton<FirebaseStorage>(() => firebaseStorage);
 
   final cache = await SharedPreferences.getInstance();

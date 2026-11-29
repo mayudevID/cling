@@ -1,1 +1,28 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"cling--money-manager-app","appId":"1:222604788674:android:e009e5927d6ed6e2d9cc5b","fileOutput":"android/app/google-services.json"}},"ios":{"default":{"projectId":"cling--money-manager-app","appId":"1:222604788674:ios:bc70ad3028cfa0c7d9cc5b","uploadDebugSymbols":true,"fileOutput":"ios/Runner/GoogleService-Info.plist"}},"dart":{"lib/firebase_options.dart":{"projectId":"cling--money-manager-app","configurations":{"android":"1:222604788674:android:e009e5927d6ed6e2d9cc5b","ios":"1:222604788674:ios:bc70ad3028cfa0c7d9cc5b"}}}}}}
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {"projectId":"cling--money-manager-app","appId":"1:222604788674:android:e009e5927d6ed6e2d9cc5b","fileOutput":"android/app/src/prod/google-services.json"},
+        "buildConfigurations": {
+          "prod": {"projectId":"cling--money-manager-app","appId":"1:222604788674:android:e009e5927d6ed6e2d9cc5b","fileOutput":"android/app/src/prod/google-services.json"},
+          "dev": {"projectId":"cling--money-manager-app","appId":"1:222604788674:android:c6b6c8a26bbf15fcd9cc5b","fileOutput":"android/app/src/dev/google-services.json"}
+        }
+      },
+      "ios": {
+        "default": {"projectId":"cling--money-manager-app","appId":"1:222604788674:ios:bc70ad3028cfa0c7d9cc5b","uploadDebugSymbols":true,"fileOutput":"ios/Runner/Firebase/prod/GoogleService-Info.plist"},
+        "buildConfigurations": {
+          "Debug-prod": {"projectId":"cling--money-manager-app","appId":"1:222604788674:ios:bc70ad3028cfa0c7d9cc5b","uploadDebugSymbols":false,"fileOutput":"ios/Runner/Firebase/prod/GoogleService-Info.plist"},
+          "Profile-prod": {"projectId":"cling--money-manager-app","appId":"1:222604788674:ios:bc70ad3028cfa0c7d9cc5b","uploadDebugSymbols":true,"fileOutput":"ios/Runner/Firebase/prod/GoogleService-Info.plist"},
+          "Release-prod": {"projectId":"cling--money-manager-app","appId":"1:222604788674:ios:bc70ad3028cfa0c7d9cc5b","uploadDebugSymbols":true,"fileOutput":"ios/Runner/Firebase/prod/GoogleService-Info.plist"},
+          "Debug-dev": {"projectId":"cling--money-manager-app","appId":"1:222604788674:ios:4aa8ed58eb44be6dd9cc5b","uploadDebugSymbols":false,"fileOutput":"ios/Runner/Firebase/dev/GoogleService-Info.plist"},
+          "Profile-dev": {"projectId":"cling--money-manager-app","appId":"1:222604788674:ios:4aa8ed58eb44be6dd9cc5b","uploadDebugSymbols":false,"fileOutput":"ios/Runner/Firebase/dev/GoogleService-Info.plist"},
+          "Release-dev": {"projectId":"cling--money-manager-app","appId":"1:222604788674:ios:4aa8ed58eb44be6dd9cc5b","uploadDebugSymbols":false,"fileOutput":"ios/Runner/Firebase/dev/GoogleService-Info.plist"}
+        }
+      },
+      "dart": {
+        "lib/firebase/firebase_options_prod.dart": {"projectId":"cling--money-manager-app","configurations":{"android":"1:222604788674:android:e009e5927d6ed6e2d9cc5b","ios":"1:222604788674:ios:bc70ad3028cfa0c7d9cc5b"}},
+        "lib/firebase/firebase_options_dev.dart": {"projectId":"cling--money-manager-app","configurations":{"android":"1:222604788674:android:c6b6c8a26bbf15fcd9cc5b","ios":"1:222604788674:ios:4aa8ed58eb44be6dd9cc5b"}}
+      }
+    }
+  }
+}

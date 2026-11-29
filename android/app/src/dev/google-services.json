@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "222604788674",
+    "project_id": "cling--money-manager-app",
+    "storage_bucket": "cling--money-manager-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:222604788674:android:c6b6c8a26bbf15fcd9cc5b",
+        "android_client_info": {
+          "package_name": "com.mayudev.cling.dev"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "222604788674-faifor103le2slmkjed18ni35n6rh725.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCdADhxMLnDk_bKxlWk0SzTE8c3igtn07k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "222604788674-faifor103le2slmkjed18ni35n6rh725.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "222604788674-6d5trap4hee0gultt594g9n81l5lnutj.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mayudev.cling.dev"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

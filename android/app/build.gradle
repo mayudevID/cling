@@ -61,6 +61,20 @@ android {
         versionName flutterVersionName
     }
 
+    flavorDimensions "environment"
+    productFlavors {
+        prod {
+            dimension "environment"
+            // Keep the published production application identity unchanged.
+            resValue "string", "app_name", "Cling!"
+        }
+        dev {
+            dimension "environment"
+            applicationIdSuffix ".dev"
+            resValue "string", "app_name", "(DEV) Cling!"
+        }
+    }
+
     signingConfigs {
         release {
             keyAlias keystoreProperties['keyAlias']
@@ -71,12 +85,49 @@ android {
     }
     
     buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
+        profile {
+            initWith debug
+            matchingFallbacks = ['debug']
+            signingConfig signingConfigs.debug
+        }
         release {
             signingConfig signingConfigs.release
         }
+    }
+
+}
+
+// Build-type signing normally wins over product-flavor signing in the
+// prodRelease/devRelease merge. Set the dev release variant explicitly so it
+// cannot inherit the production keystore.
+androidComponents {
+    onVariants(selector().withFlavor("environment", "dev").withBuildType("release")) { variant ->
+        variant.signingConfig.setConfig(android.signingConfigs.getByName("debug"))
     }
 }
 
 flutter {
     source '../..'
+}
+
+dependencies {
+    // The Flutter SDK's integration_test plugin is in the generated plugin
+    // registrant for every variant, so keep the plugin available to release.
+    // Its AndroidX test runner/rules/espresso API dependencies are for test
+    // instrumentation and should not ship in ordinary release applications.
+    releaseImplementation(project(':integration_test')) {
+        exclude group: 'androidx.test'
+        exclude group: 'androidx.test.espresso'
+    }
+}
+
+// Development telemetry policy forbids mapping uploads for any dev build.
+// Production release uploads remain enabled for the production Firebase app.
+tasks.configureEach {
+    if (name.startsWith('uploadCrashlyticsMappingFileDev')) {
+        enabled = false
+    }
 }

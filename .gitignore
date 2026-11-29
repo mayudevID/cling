@@ -153,5 +153,8 @@ dart_fix_cheatsheet.txt
 .fvm/
 .fvmrc
 .vscode/
+!.vscode/
+!.vscode/launch.json
+!.vscode/settings.json
 # Added by code-review-graph
 .code-review-graph/

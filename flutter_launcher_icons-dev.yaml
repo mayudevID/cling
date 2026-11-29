@@ -1,0 +1,6 @@
+flutter_launcher_icons:
+  image_path: lib/resources/images_png/logo_png_dev.png
+  android: launcher_icon
+  ios: true
+  remove_alpha_ios: true
+  background_color_ios: "#ffffff"

@@ -84,12 +84,15 @@ class _SplashContentState extends State<SplashContent>
     curve: Curves.fastOutSlowIn,
   );
 
+  Timer? _animationTimer;
+
   @override
   void initState() {
+    super.initState();
     _controllerStarScale.reset();
 
     getIt<FToast>().init(MainApp.navKeyGlobal.currentContext!);
-    Timer.periodic(
+    _animationTimer = Timer.periodic(
       const Duration(milliseconds: 100),
       (timer) {
         if (timer.tick == 1) {
@@ -112,7 +115,6 @@ class _SplashContentState extends State<SplashContent>
     );
 
     preloadSvg();
-    super.initState();
   }
 
   void preloadSvg() async {
@@ -172,6 +174,7 @@ class _SplashContentState extends State<SplashContent>
 
   @override
   void dispose() {
+    _animationTimer?.cancel();
     _controller.dispose();
     _controllerStarRotate.dispose();
     _controllerStarScale.dispose();

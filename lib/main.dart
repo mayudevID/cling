@@ -7,7 +7,9 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:month_year_picker/month_year_picker.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'core/bloc_observer.dart';
+import 'core/config/app_config.dart';
 import 'core/route.dart';
 import 'features/repository/auth_repository.dart';
 
@@ -25,16 +27,20 @@ import 'injection.dart';
 // adb shell "pm uninstall com.mayudev.cling"
 // adb shell "rm -rf /data/app/com.mayudev.cling-*"
 
-void main() async {
+Future<void> main() async {
   Bloc.observer = MyGlobalObserver();
   WidgetsFlutterBinding.ensureInitialized();
 
-  await Future.wait([initSl()]);
+  final config = AppConfig.current();
+  config.validateNativeApplicationId(
+    (await PackageInfo.fromPlatform()).packageName,
+  );
+  await initSl(config);
 
-  if (kDebugMode) {
-    await getIt<FirebaseCrashlytics>().setCrashlyticsCollectionEnabled(false);
-  } else {
-    await getIt<FirebaseCrashlytics>().setCrashlyticsCollectionEnabled(true);
+  final collectCrashlytics = config.isProduction && !kDebugMode;
+  await getIt<FirebaseCrashlytics>()
+      .setCrashlyticsCollectionEnabled(collectCrashlytics);
+  if (collectCrashlytics) {
     final Function? originalOnError = FlutterError.onError;
     FlutterError.onError = (FlutterErrorDetails errorDetails) async {
       await getIt<FirebaseCrashlytics>().recordFlutterError(errorDetails);
