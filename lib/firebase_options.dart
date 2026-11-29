@@ -62,7 +62,8 @@ class DefaultFirebaseOptions {
     messagingSenderId: '222604788674',
     projectId: 'cling--money-manager-app',
     storageBucket: 'cling--money-manager-app.firebasestorage.app',
-    iosClientId: '222604788674-o2je28elurns2l6a01k08tbvdk70r2bd.apps.googleusercontent.com',
+    iosClientId:
+        '222604788674-o2je28elurns2l6a01k08tbvdk70r2bd.apps.googleusercontent.com',
     iosBundleId: 'com.mayudev.cling',
   );
 }

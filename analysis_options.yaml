@@ -1,61 +1,105 @@
-analyzer:
-  errors:
-    avoid_slow_async_io: ignore
+# Flutter code-quality baseline.
+# Requires flutter_lints in dev_dependencies (pubspec.yaml).
+# Lints improve static correctness and code hygiene; profile mode is still
+# required to find real frame drops, high CPU, and memory issues.
 include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    # Native/platform/build outputs are outside the Dart application's scope.
+    - build/**
+    - .dart_tool/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
+
+    # Generated Dart files must be fixed by their generators, not by dart fix.
+    - '**/*.g.dart'
+    - '**/*.freezed.dart'
+    - '**/*.gen.dart'
+    - '**/*.gr.dart'
+    - '**/*.mocks.dart'
+    - '**/*.chopper.dart'
+    - '**/*.config.dart'
+    - '**/*.swagger.dart'
+    - '**/*.pb.dart'
+    - '**/*.pbenum.dart'
+    - '**/*.pbjson.dart'
+    - '**/*.pbserver.dart'
+    - lib/generated/**
+    - lib/l10n/app_localizations*.dart
+
+  # Optional, after addressing existing dynamic/JSON usage:
+  # language:
+  #   strict-casts: true
+  #   strict-inference: true
+  #   strict-raw-types: true
+
+# Keep Dart's standard 80-column formatting to minimize unrelated diffs.
+# Requires Dart language version >= 3.7 (supported by recent Flutter SDKs).
+formatter:
+  page_width: 80
 
 linter:
   rules:
-    # ⚡ Efisiensi & performa (umum + Flutter UI)
+    # Widget tree: remove unnecessary wrappers; prefer reusable const widgets.
     - avoid_unnecessary_containers
-    - avoid_returning_null_for_void
-    - avoid_init_to_null
-    - prefer_final_fields
-    - prefer_final_locals
     - prefer_const_constructors
-    - prefer_const_literals_to_create_immutables
     - prefer_const_constructors_in_immutables
-    - prefer_const_declarations
-    - prefer_spread_collections
-    - prefer_collection_literals
-    - unnecessary_const
-    - unnecessary_late
-    - unnecessary_string_interpolations
-    - avoid_function_literals_in_foreach_calls
-    - avoid_redundant_argument_values
-    - prefer_is_empty
-    - prefer_is_not_empty
-    - prefer_contains
+    - prefer_const_literals_to_create_immutables
     - sized_box_for_whitespace
     - use_colored_box
     - use_decorated_box
-    - use_string_buffers
-    - avoid_slow_async_io
-    - avoid_double_and_int_checks
     - use_key_in_widget_constructors
-    - use_super_parameters
-    - prefer_mixin
-    - prefer_final_in_for_each
-    - sort_constructors_first
-    - use_named_constants
-    - curly_braces_in_flow_control_structures
-    - prefer_relative_imports
-    - require_trailing_commas
+    - no_logic_in_create_state
 
-    # 🛡️ Keamanan & bug prevention
-    - avoid_empty_else
-    - avoid_print
+    # Dart allocations, immutability, collections, and string construction.
+    - prefer_const_declarations
+    - prefer_final_fields
+    - prefer_final_locals
+    - prefer_final_in_for_each
+    - avoid_init_to_null
+    - unnecessary_late
+    - unnecessary_const
+    - unnecessary_string_interpolations
+    - prefer_spread_collections
+    - prefer_collection_literals
+    - prefer_is_empty
+    - prefer_is_not_empty
+    - prefer_contains
+    - use_string_buffers
+    - avoid_double_and_int_checks
+    - avoid_function_literals_in_foreach_calls
+
+    # Type safety and predictable code (review these findings manually).
+    #- avoid_dynamic_calls
+    #- avoid_equals_and_hash_code_on_mutable_classes
+    - hash_and_equals
+    - use_super_parameters
+
+    # Async correctness, lifecycle, and error handling. Never auto-fix these
+    # indiscriminately: a dropped Future or missing dispose needs inspection.
+    - await_only_futures
+    #- unawaited_futures
+    #- discarded_futures
+    - avoid_void_async
+    - use_build_context_synchronously
     - cancel_subscriptions
     - close_sinks
-    - hash_and_equals
-    - no_logic_in_create_state
-    - throw_in_finally
     - use_rethrow_when_possible
-    - avoid_types_as_parameter_names
-    - valid_regexps
-    - await_only_futures
-    - avoid_null_checks_in_equality_operators
-    - avoid_field_initializers_in_const_classes
-    - avoid_returning_this
+    - throw_in_finally
+    - only_throw_errors
 
-    # 🧹 Kebersihan kode & gaya penulisan
-    - unnecessary_new
+    # Readability, build hygiene, and safer production logging.
+    - avoid_print
+    - avoid_empty_else
+    - avoid_returning_null_for_void
+    - curly_braces_in_flow_control_structures
+
+    # Intentionally omitted:
+    # - avoid_slow_async_io: synchronous disk I/O can block Flutter's UI isolate.
+    # - prefer_relative_imports / sort_constructors_first: style, not FPS.
+    # - require_trailing_commas: modern dart format handles comma placement.

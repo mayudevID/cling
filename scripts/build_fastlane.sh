@@ -130,7 +130,7 @@ if [[ "$PLATFORM" == "android" ]]; then
 
 elif [[ "$PLATFORM" == "ios" ]]; then
   echo "🏗️  Building iOS IPA..."
-  fvm flutter build ipa --release \
+  FIREBASE_ANALYTICS_WITHOUT_ADID=true fvm flutter build ipa --release \
     --obfuscate \
     --split-debug-info=./build/prod_dysm_ios \
     --flavor production \
